@@ -8,6 +8,7 @@ import playerRoutes from './routes/player';
 import worldRoutes from './routes/world';
 import settlementRoutes from './routes/settlement';
 import armyRoutes from './routes/army';
+import gameRoutes from './routes/game';
 
 const app = new Hono();
 
@@ -15,7 +16,7 @@ const app = new Hono();
 app.use('/api/*', async (c, next) => {
   // Skip auth for register and login
   const path = c.req.path;
-  if (path === '/api/auth/register' || path === '/api/auth/login' || path === '/api/health') {
+  if (path === '/api/auth/register' || path === '/api/auth/login' || path === '/api/health' || path === '/api/world/config') {
     return next();
   }
 
@@ -49,6 +50,7 @@ app.route('/api/player', playerRoutes);
 app.route('/api/world', worldRoutes);
 app.route('/api/settlement', settlementRoutes);
 app.route('/api/army', armyRoutes);
+app.route('/api/game', gameRoutes);
 
 // === Health Check ===
 app.get('/api/health', (c) => c.json({ status: 'ok', timestamp: Date.now() }));
