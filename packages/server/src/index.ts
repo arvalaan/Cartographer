@@ -92,7 +92,7 @@ const tickInterval = setInterval(() => {
   }
 }, TICK_INTERVAL);
 
-serve({ fetch: app.fetch, port: PORT }, (info) => {
+serve({ fetch: app.fetch, hostname: '0.0.0.0', port: PORT }, (info) => {
   console.log(`Cartographer server running on http://localhost:${info.port}`);
   console.log(`Tick interval: ${TICK_INTERVAL}ms`);
 });
