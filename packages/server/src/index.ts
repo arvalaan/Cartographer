@@ -78,7 +78,7 @@ function initializeWorld() {
 
 // === Start Server ===
 const TICK_INTERVAL = 3000; // 3 seconds
-const PORT = 3001;
+const PORT = 5001;
 
 initializeDatabase();
 initializeWorld();

@@ -4,9 +4,9 @@ import solidPlugin from 'vite-plugin-solid';
 export default defineConfig({
   plugins: [solidPlugin()],
   server: {
-    port: 3000,
+    port: 5000,
     proxy: {
-      '/api': 'http://localhost:3001',
+      '/api': 'http://localhost:5001',
     },
   },
   build: {
