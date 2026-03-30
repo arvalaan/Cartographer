@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
 import { eq, and, gt } from 'drizzle-orm';
-import { db, schema } from './db/index';
+import { db, schema, initializeDatabase } from './db/index';
 import { processTick } from './simulation/tick';
 import authRoutes from './routes/auth';
 import playerRoutes from './routes/player';
@@ -15,7 +15,7 @@ const app = new Hono();
 app.use('/api/*', async (c, next) => {
   // Skip auth for register and login
   const path = c.req.path;
-  if (path === '/api/auth/register' || path === '/api/auth/login') {
+  if (path === '/api/auth/register' || path === '/api/auth/login' || path === '/api/health') {
     return next();
   }
 
@@ -80,6 +80,7 @@ function initializeWorld() {
 const TICK_INTERVAL = 3000; // 3 seconds
 const PORT = 3001;
 
+initializeDatabase();
 initializeWorld();
 
 // Start the game tick loop
